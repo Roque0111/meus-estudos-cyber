@@ -3,6 +3,7 @@
 **Data:** 17/12/2026
 **Trilha:** Junior Security Analyst
 **Dificuldade:** Hard
+**Status:** ✅ 100% Concluído
 
 ## O que é a vulnerabilidade
 Falha no protocolo MS-NRPC (NetLogon Remote Protocol) do Active Directory.
@@ -14,10 +15,17 @@ Contas de máquina não têm bloqueio por tentativas. A conta de máquina do
 Domain Controller tem privilégios de nível de sistema.
 
 ## Cadeia de ataque
-1. Zero Logon → ignora autenticação na conta de máquina do DC
-2. secretsdump.py → despeja credenciais do domínio
-3. Pass-the-Hash → obtém hash do Administrator
-4. Evil-WinRM → shell no DC e leitura da flag
+1. **Zero Logon** → ignora autenticação na conta de máquina do DC
+2. **secretsdump.py** → despeja credenciais do domínio
+3. **Pass-the-Hash** → obtém hash do Administrator
+4. **Evil-WinRM** → shell no DC e leitura da flag
+
+## Execução (evidência)
+- Hash NTLM do Administrator obtido via secretsdump
+- Conexão via Evil-WinRM com Pass-the-Hash:
+- - Shell obtido no Domain Controller (`*Evil-WinRM* PS C:\Users\Administrator\Documents>`)
+
+*()*
 
 ## Defesa (Blue Team)
 - Patch de agosto de 2020
