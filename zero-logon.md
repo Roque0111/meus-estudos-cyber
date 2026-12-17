@@ -25,8 +25,8 @@ Domain Controller tem privilégios de nível de sistema.
 - Conexão via Evil-WinRM com Pass-the-Hash:
 - - Shell obtido no Domain Controller (`*Evil-WinRM* PS C:\Users\Administrator\Documents>`)
 
-*<img width="675" height="724" alt="Captura de Tela 2026-12-17 às 16 50 16" src="https://github.com/user-attachments/assets/b4d6fb37-5b7d-491d-8c28-a6243d872a8f" />
-*
+<img width="675" height="724" alt="Captura de Tela 2026-12-17 às 16 50 16" src="https://github.com/user-attachments/assets/b4d6fb37-5b7d-491d-8c28-a6243d872a8f" />
+
 
 ## Defesa (Blue Team)
 - Patch de agosto de 2020
