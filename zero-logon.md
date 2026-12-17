@@ -1,0 +1,31 @@
+# Zero Logon (CVE-2020-1472) — TryHackMe
+
+**Data:** 17/12/2026
+**Trilha:** Junior Security Analyst
+**Dificuldade:** Hard
+
+## O que é a vulnerabilidade
+Falha no protocolo MS-NRPC (NetLogon Remote Protocol) do Active Directory.
+A Microsoft usou AES-CFB8 com IV hardcoded como zeros. Um atacante pode
+autenticar sem senha (1 chance em 256 por tentativa, repetindo ~2000 vezes).
+
+## Por que funciona em contas de máquina
+Contas de máquina não têm bloqueio por tentativas. A conta de máquina do
+Domain Controller tem privilégios de nível de sistema.
+
+## Cadeia de ataque
+1. Zero Logon → ignora autenticação na conta de máquina do DC
+2. secretsdump.py → despeja credenciais do domínio
+3. Pass-the-Hash → obtém hash do Administrator
+4. Evil-WinRM → shell no DC e leitura da flag
+
+## Defesa (Blue Team)
+- Patch de agosto de 2020
+- Monitorar autenticações Netlogon com credenciais zero
+- Event ID 4742 (mudança de senha da conta de máquina)
+- Segmentação de rede
+
+## Reflexão
+O Zero Logon mostra como uma falha de implementação criptográfica pode
+comprometer toda a infraestrutura. Entender a cadeia de ataque é essencial
+para detectar e mitigar ameaças.
